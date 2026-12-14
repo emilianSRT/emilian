@@ -20,7 +20,9 @@
       --card-bg: #FFFFFF;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -35,7 +37,9 @@
       min-height: 100vh;
     }
 
-    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
     .retro-box {
       background: var(--card-bg);
@@ -102,7 +106,9 @@
       color: var(--ink-dark);
     }
 
-    .nav-tab:hover { background-color: rgba(28, 35, 49, 0.08); }
+    .nav-tab:hover {
+      background-color: rgba(28, 35, 49, 0.08);
+    }
 
     .nav-tab.active {
       background-color: var(--teal);
@@ -111,8 +117,13 @@
       box-shadow: 3px 3px 0px var(--ink-dark);
     }
 
-    .page-section { display: none; }
-    .page-section.active { display: block; }
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
 
     .badge-tag {
       display: inline-flex;
@@ -142,41 +153,19 @@
     html { scroll-behavior: smooth; }
     button, a { -webkit-tap-highlight-color: transparent; }
     :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
-
-    .skip-link {
-      position: absolute;
-      left: 1rem;
-      top: -5rem;
-      z-index: 100;
-      padding: .75rem 1rem;
-      background: white;
-      color: var(--ink-dark);
-      border: 2px solid var(--ink-dark);
-      border-radius: 8px;
-    }
-
+    .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 100; padding: .75rem 1rem; background: white; color: var(--ink-dark); border: 2px solid var(--ink-dark); border-radius: 8px; }
     .skip-link:focus { top: 1rem; }
     .nav-scroll { overflow-x: auto; scrollbar-width: thin; }
     .nav-scroll nav { min-width: max-content; }
     .page-section { animation: page-in .22s ease-out; }
-
-    @keyframes page-in {
-      from { opacity: .65; transform: translateY(5px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes page-in { from { opacity: .65; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
     @media (max-width: 640px) {
       .retro-box { box-shadow: 4px 4px 0 var(--ink-dark); }
       .nav-scroll { width: 100%; padding: .25rem 0 .45rem; }
       .nav-tab { padding: .5rem .7rem; font-size: .82rem; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-      }
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
@@ -212,7 +201,9 @@
   <!-- Conteneur Principal -->
   <main id="main-content" tabindex="-1" class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
 
-    <!-- PAGE 1 : PRÉSENTATION -->
+    <!-- =========================================================
+         PAGE 1 : PRÉSENTATION
+    ========================================================== -->
     <section id="page-presentation" class="page-section active space-y-8">
       <div class="retro-box p-6 sm:p-8 bg-white">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -254,68 +245,53 @@
                 <span>ADMIN_AVATAR.EXE</span>
                 <span class="text-[#0D9488]">● ONLINE</span>
               </div>
+              <svg id="hero-avatar" viewBox="0 0 160 160" class="w-44 h-44 rounded-lg border-2 border-[#1C2331] bg-[#E6F4F1]">
+                <rect width="160" height="160" fill="#E6F4F1"/>
+                <rect x="0" y="134" width="160" height="26" fill="#0D9488"/>
 
-              <!-- Portrait sans barbe ni moustache -->
-              <svg id="hero-avatar" viewBox="0 0 160 160" class="w-44 h-44 rounded-lg border-2 border-[#1C2331] bg-[#EAB308]" role="img" aria-label="Avatar illustré d'Emilian">
-                <defs>
-                  <clipPath id="avatar-clip">
-                    <rect x="0" y="0" width="160" height="160" rx="8"/>
-                  </clipPath>
-                  <pattern id="pixel-grid" width="8" height="8" patternUnits="userSpaceOnUse">
-                    <path d="M8 0H0V8" fill="none" stroke="#1C2331" stroke-width=".35" opacity=".12"/>
-                  </pattern>
-                </defs>
-                <g clip-path="url(#avatar-clip)">
-                  <rect width="160" height="160" fill="#F2C879"/>
-                  <rect width="160" height="160" fill="url(#pixel-grid)"/>
-                  <circle cx="128" cy="27" r="13" fill="#F97316" opacity=".8"/>
-                  <path d="M0 130 L160 105 V160 H0Z" fill="#0D9488"/>
+                <!-- Chevelure courte texturée, légèrement décoiffée -->
+                <path d="M49 73 Q43 61 48 48 L45 40 L55 38 Q55 25 68 23 L67 16 L79 21 Q91 12 101 24 L112 22 L108 37 Q119 47 113 69 L108 91 L101 104 L96 88 L64 88 L58 104 L51 91 Z" fill="#382719" stroke="#1C2331" stroke-width="2.8" stroke-linejoin="round"/>
+                <path d="M52 40 L62 29 L60 39 L72 25 L70 39 L84 23 L82 39 L98 27 L94 42 L108 34" fill="none" stroke="#6B4930" stroke-width="3" stroke-linecap="round"/>
 
-                  <!-- Sweat-shirt -->
-                  <path d="M35 160 Q38 121 58 112 L102 112 Q122 121 125 160Z" fill="#1C2331"/>
-                  <path d="M58 113 Q80 130 102 113 L110 160 H50Z" fill="#293448"/>
-                  <path d="M68 116 L80 130 L92 116" fill="none" stroke="#FAF6EE" stroke-width="2"/>
-                  <path d="M80 130 L80 160" stroke="#FAF6EE" stroke-width="1" opacity=".35"/>
+                <!-- Sweat noir -->
+                <path d="M32 160 L37 123 Q54 109 80 109 Q106 109 123 123 L128 160 Z" fill="#18181B" stroke="#1C2331" stroke-width="3"/>
+                <path d="M62 110 Q80 123 98 110" fill="none" stroke="#27272A" stroke-width="4" stroke-linecap="round"/>
 
-                  <!-- Cou -->
-                  <path d="M68 99 L68 119 Q80 130 92 119 L92 99Z" fill="#C78F6A"/>
-                  <path d="M68 108 Q80 116 92 108" fill="none" stroke="#A96E50" stroke-width="2"/>
+                <!-- Cou -->
+                <rect x="69" y="94" width="22" height="20" rx="5" fill="#DFA77F"/>
+                <path d="M69 99 Q80 106 91 99" fill="none" stroke="#C78F6A" stroke-width="2"/>
 
-                  <!-- Oreilles -->
-                  <ellipse cx="51" cy="75" rx="9" ry="13" fill="#D9A17A"/>
-                  <ellipse cx="109" cy="75" rx="9" ry="13" fill="#D9A17A"/>
-                  <path d="M48 75 Q52 80 54 74 M106 74 Q108 80 112 75" fill="none" stroke="#A96E50" stroke-width="1.5"/>
+                <!-- Chaîne argentée -->
+                <path d="M66 109 Q80 121 94 109" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M66 109 Q80 121 94 109" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
 
-                  <!-- Visage -->
-                  <path d="M52 51 Q55 25 80 25 Q105 25 108 51 L105 88 Q100 108 80 111 Q60 108 55 88Z" fill="#E8B58D" stroke="#1C2331" stroke-width="2"/>
-                  <path d="M55 84 Q60 104 80 108 Q100 104 105 84" fill="none" stroke="#C78F6A" stroke-width="1.2" opacity=".65"/>
+                <!-- Oreilles -->
+                <ellipse cx="47" cy="69" rx="6" ry="9" fill="#EAB58F" stroke="#1C2331" stroke-width="2.4"/>
+                <ellipse cx="113" cy="69" rx="6" ry="9" fill="#EAB58F" stroke="#1C2331" stroke-width="2.4"/>
 
-                  <!-- Cheveux -->
-                  <path d="M49 60 Q42 34 58 20 Q72 7 94 15 Q116 20 113 48 L108 61 L103 43 Q93 35 82 37 Q67 38 56 50 L54 65Z" fill="#38251F" stroke="#1C2331" stroke-width="2"/>
-                  <path d="M51 40 Q62 15 83 17 Q101 15 111 35 Q98 27 88 30 Q73 25 60 43Z" fill="#51352A"/>
-                  <path d="M57 31 Q66 19 77 19 M85 19 Q99 19 106 29" fill="none" stroke="#79513C" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M52 51 Q46 43 48 32 Q53 17 67 13" fill="none" stroke="#1C2331" stroke-width="3"/>
+                <!-- Visage -->
+                <path d="M51 47 Q53 35 64 34 Q80 29 96 34 Q108 38 109 51 L108 78 Q106 96 80 101 Q54 97 52 79 Z" fill="#F3C39F" stroke="#1C2331" stroke-width="3"/>
+                <path d="M53 51 Q55 42 65 39" fill="none" stroke="#FFDCC1" stroke-width="3" stroke-linecap="round"/>
 
-                  <!-- Sourcils -->
-                  <path d="M59 58 Q67 53 75 58 M85 58 Q94 53 101 58" fill="none" stroke="#38251F" stroke-width="3" stroke-linecap="round"/>
+                <!-- Sourcils et yeux -->
+                <path d="M58 54 Q65 50 73 54" fill="none" stroke="#382719" stroke-width="3" stroke-linecap="round"/>
+                <path d="M87 54 Q95 50 102 54" fill="none" stroke="#382719" stroke-width="3" stroke-linecap="round"/>
+                <rect x="59" y="60" width="14" height="10" rx="4" fill="#FFFFFF" stroke="#1C2331" stroke-width="1.8"/>
+                <rect x="87" y="60" width="14" height="10" rx="4" fill="#FFFFFF" stroke="#1C2331" stroke-width="1.8"/>
+                <circle id="pupil-left" cx="66" cy="65" r="3" fill="#1C2331"/>
+                <circle id="pupil-right" cx="94" cy="65" r="3" fill="#1C2331"/>
 
-                  <!-- Lunettes -->
-                  <rect x="56" y="61" width="22" height="16" rx="4" fill="none" stroke="#1C2331" stroke-width="2.5"/>
-                  <rect x="82" y="61" width="22" height="16" rx="4" fill="none" stroke="#1C2331" stroke-width="2.5"/>
-                  <path d="M78 67 H82 M55 66 L50 64 M104 66 L110 64" stroke="#1C2331" stroke-width="2"/>
+                <!-- Lunettes épaisses et discrètes -->
+                <rect x="56" y="57" width="20" height="17" rx="5" fill="#FFFFFF" fill-opacity="0.18" stroke="#64748B" stroke-width="2.2"/>
+                <rect x="84" y="57" width="20" height="17" rx="5" fill="#FFFFFF" fill-opacity="0.18" stroke="#64748B" stroke-width="2.2"/>
+                <path d="M76 65 L84 65 M50 64 L56 64 M104 64 L110 64" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M60 59 L69 59" stroke="#FFFFFF" stroke-width="1.3" opacity=".8"/>
+                <path d="M88 59 L97 59" stroke="#FFFFFF" stroke-width="1.3" opacity=".8"/>
 
-                  <!-- Yeux -->
-                  <ellipse cx="67" cy="69" rx="3.2" ry="4" fill="#FFFFFF"/>
-                  <ellipse cx="93" cy="69" rx="3.2" ry="4" fill="#FFFFFF"/>
-                  <circle id="pupil-left" cx="66" cy="65" r="1.8" fill="#1C2331"/>
-                  <circle id="pupil-right" cx="94" cy="65" r="1.8" fill="#1C2331"/>
-
-                  <!-- Nez et sourire : visage rasé -->
-                  <path d="M80 68 L77 78 Q80 81 84 78" fill="none" stroke="#C78F6A" stroke-width="2" stroke-linecap="round"/>
-                  <path d="M72 91 Q80 96 88 91" fill="none" stroke="#1C2331" stroke-width="2.5" stroke-linecap="round"/>
-                </g>
+                <!-- Nez et sourire, visage rasé de près -->
+                <path d="M80 68 L77 78 Q80 81 84 78" fill="none" stroke="#C78F6A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M72 91 Q80 96 88 91" fill="none" stroke="#1C2331" stroke-width="2.5" stroke-linecap="round"/>
               </svg>
-
               <span class="mt-3 font-mono-code text-xs text-[#1C2331]/75 text-center">
                 SISR • Infrastructure &amp; Réseau
               </span>
@@ -327,7 +303,9 @@
       <!-- Compétences Clés SISR -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="retro-box p-5 bg-white space-y-2.5">
-          <div class="w-10 h-10 rounded-lg bg-[#0D9488] text-white border-2 border-[#1C2331] flex items-center justify-center font-mono-code font-bold">01</div>
+          <div class="w-10 h-10 rounded-lg bg-[#0D9488] text-white border-2 border-[#1C2331] flex items-center justify-center font-mono-code font-bold">
+            01
+          </div>
           <h2 class="text-lg font-extrabold">Systèmes &amp; Virtualisation</h2>
           <p class="text-sm text-[#1C2331]/80 leading-relaxed">
             Administration Linux (Debian/Ubuntu) et Windows Server, déploiement de machines virtuelles et conteneurs légers, gestion des droits et sauvegardes.
@@ -335,7 +313,9 @@
         </div>
 
         <div class="retro-box p-5 bg-white space-y-2.5">
-          <div class="w-10 h-10 rounded-lg bg-[#F97316] text-white border-2 border-[#1C2331] flex items-center justify-center font-mono-code font-bold">02</div>
+          <div class="w-10 h-10 rounded-lg bg-[#F97316] text-white border-2 border-[#1C2331] flex items-center justify-center font-mono-code font-bold">
+            02
+          </div>
           <h2 class="text-lg font-extrabold">Réseaux &amp; Sécurité</h2>
           <p class="text-sm text-[#1C2331]/80 leading-relaxed">
             Adressage IP, DNS local et filtrage réseau (AdGuard Home), segmentation VLAN, brassage, diagnostic de connectivité et durcissement de services.
@@ -343,7 +323,9 @@
         </div>
 
         <div class="retro-box p-5 bg-white space-y-2.5">
-          <div class="w-10 h-10 rounded-lg bg-[#EAB308] text-[#1C2331] border-2 border-[#1C2331] flex items-center justify-center font-mono-code font-bold">03</div>
+          <div class="w-10 h-10 rounded-lg bg-[#EAB308] text-[#1C2331] border-2 border-[#1C2331] flex items-center justify-center font-mono-code font-bold">
+            03
+          </div>
           <h2 class="text-lg font-extrabold">Support &amp; Gestion de Parc</h2>
           <p class="text-sm text-[#1C2331]/80 leading-relaxed">
             Inventaire matériel/logiciel et suivi d'incidents via GLPI, préparation et déploiement de postes utilisateurs, assistance de proximité et rédaction de procédures.
@@ -351,3 +333,1047 @@
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         PAGE 2 : STAGES (MAIRIE DE LOURDES)
+    ========================================================== -->
+    <section id="page-stages" class="page-section space-y-6">
+      <div class="retro-box p-6 sm:p-8 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C2331] pb-4 mb-6">
+          <div>
+            <span class="badge-tag bg-[#EAB308] mb-2">EXPÉRIENCE PROFESSIONNELLE</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Stages — Mairie de Lourdes</h1>
+            <p class="text-sm text-[#1C2331]/75 font-mono-code mt-1">Direction des Systèmes d'Information (DSI) • Cliquer sur un stage pour lire le compte-rendu</p>
+          </div>
+          <button type="button" data-page="presentation" class="retro-btn bg-[#FAF6EE] px-4 py-2 text-xs">
+            ← Retour Présentation
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article data-detail="stage-1" class="retro-box-sm clickable-card p-5 bg-[#FAF6EE] flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#0D9488] text-white">STAGE 1RE ANNÉE</span>
+                <span class="font-mono-code text-xs font-bold underline">Ouvrir le détail →</span>
+              </div>
+              <h2 class="text-xl font-extrabold">Immersion au sein de la DSI municipale</h2>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Intégration à l'équipe informatique assurant le maintien en condition opérationnelle des postes des agents municipaux, des écoles et des services publics de la ville.
+              </p>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#0D9488] font-bold">▸</span>
+                  <span><strong>Masterisation &amp; déploiement :</strong> préparation de postes Windows, intégration au domaine Active Directory et installation des logiciels métiers.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#0D9488] font-bold">▸</span>
+                  <span><strong>Support utilisateur (N1/N2) :</strong> diagnostic matériel/logiciel, dépannage d'imprimantes réseau et accompagnement sur site.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#0D9488] font-bold">▸</span>
+                  <span><strong>Intervention réseau terrain :</strong> repérage de prises murales, brassage en baie et vérification de la connectivité des postes.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-[#1C2331]/15 flex items-center justify-between">
+              <span class="font-mono-code text-xs text-[#0D9488] font-bold">Active Directory • Brassage • Support</span>
+              <span class="retro-btn bg-[#0D9488] text-white px-3 py-1 text-xs">Lire la fiche</span>
+            </div>
+          </article>
+
+          <article data-detail="stage-2" class="retro-box-sm clickable-card p-5 bg-[#FAF6EE] flex flex-col justify-between space-y-4">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#F97316] text-white">STAGE 2E ANNÉE</span>
+                <span class="font-mono-code text-xs font-bold underline">Ouvrir le détail →</span>
+              </div>
+              <h2 class="text-xl font-extrabold">Consolidation infrastructure et suivi</h2>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Montée en autonomie sur la gestion quotidienne du parc informatique, la résolution d'incidents récurrents et la documentation des opérations techniques.
+              </p>
+              <ul class="space-y-2 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="text-[#F97316] font-bold">▸</span>
+                  <span><strong>Gestion de parc &amp; inventaire :</strong> suivi des équipements affectés aux différents services municipaux et mise à jour des fiches matérielles.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#F97316] font-bold">▸</span>
+                  <span><strong>Résolution de pannes :</strong> diagnostic de perte de liaison réseau sur un poste distant (test câble, brassage, renouvellement bail DHCP).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-[#F97316] font-bold">▸</span>
+                  <span><strong>Bilan professionnel :</strong> rigueur d'intervention en milieu public, communication adaptée aux utilisateurs non techniciens et travail en équipe.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="pt-3 border-t border-[#1C2331]/15 flex items-center justify-between">
+              <span class="font-mono-code text-xs text-[#F97316] font-bold">Parc • Diagnostic Réseau • Exploitation</span>
+              <span class="retro-btn bg-[#F97316] text-white px-3 py-1 text-xs">Lire la fiche</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3 : PROJET SOLO (ADGUARD HOME + CARTE NAS)
+    ========================================================== -->
+    <section id="page-projet-solo" class="page-section space-y-6">
+      <div class="retro-box p-6 sm:p-8 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C2331] pb-4 mb-6">
+          <div>
+            <span class="badge-tag bg-[#0D9488] text-white mb-2">HOMELAB &amp; AUTO-HÉBERGEMENT</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Projets Personnels SISR</h1>
+            <p class="text-sm text-[#1C2331]/75 font-mono-code mt-1">Cliquer sur un projet pour afficher la documentation technique complète</p>
+          </div>
+          <button type="button" data-page="presentation" class="retro-btn bg-[#FAF6EE] px-4 py-2 text-xs">
+            ← Retour Présentation
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article data-detail="solo-adguard" class="retro-box-sm clickable-card p-6 bg-[#FAF6EE] flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="badge-tag bg-[#0D9488] text-white">DNS &amp; DEBIAN CLI 24/7</span>
+                <span class="font-mono-code text-xs font-bold text-[#0D9488]">● OPÉRATIONNEL</span>
+              </div>
+
+              <h2 class="text-2xl font-extrabold">AdGuard Home — Serveur DNS Local Headless</h2>
+
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Reconversion d'un <strong>HP ProBook x360</strong> (récupération 3 ans) sous <strong>Debian Linux minimal (CLI)</strong> en serveur DNS local dédié 24/7 (<code>192.168.1.150</code>) pour bloquer publicités et traqueurs sur tout le réseau domestique.
+              </p>
+
+              <div class="space-y-2.5 text-sm">
+                <div class="p-3 bg-white rounded-lg border-2 border-[#1C2331]">
+                  <div class="font-mono-code text-xs font-bold text-[#0D9488] mb-1">1. INFRASTRUCTURE &amp; IP STATIQUE (192.168.1.150)</div>
+                  <p class="text-xs sm:text-sm text-[#1C2331]/85">
+                    IP fixe configurée dans <code>/etc/network/interfaces</code> (<code>192.168.1.150/24</code>, passerelle <code>192.168.1.1</code>, DNS <code>127.0.0.1</code> / <code>1.1.1.1</code>), suppression du conflit <code>dhcpcd</code> et administration distante via <strong>SSH</strong>.
+                  </p>
+                </div>
+
+                <div class="p-3 bg-white rounded-lg border-2 border-[#1C2331]">
+                  <div class="font-mono-code text-xs font-bold text-[#F97316] mb-1">2. OPTIMISATION MATÉRIELLE &amp; BYPASS BATTERIE</div>
+                  <p class="text-xs sm:text-sm text-[#1C2331]/85">
+                    Diagnostic <strong>TLP</strong> : <code>charge_control_end_threshold</code> non supporté par le BIOS/carte mère. Retrait physique du bloc batterie Li-ion (<strong>RU03XL</strong>) après déclipsage du capot rouge et déconnexion du connecteur pour fonctionner 100 % sur secteur.
+                  </p>
+                </div>
+
+                <div class="p-3 bg-white rounded-lg border-2 border-[#1C2331]">
+                  <div class="font-mono-code text-xs font-bold text-[#1C2331] mb-1">3. INSTALLATION &amp; ROUTAGE DHCP</div>
+                  <p class="text-xs sm:text-sm text-[#1C2331]/85">
+                    Mise à jour APT, déploiement via le script officiel AdGuard Home, assistant web sur <code>http://192.168.1.150:3000</code> (port 53 DNS) et définition de <code>192.168.1.150</code> comme DNS primaire dans le DHCP de la Box.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#1C2331]/15 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="badge-tag bg-white">HP ProBook x360</span>
+                <span class="badge-tag bg-white">Debian CLI</span>
+                <span class="badge-tag bg-white">AdGuard Home</span>
+              </div>
+              <span class="retro-btn bg-[#0D9488] text-white px-3 py-1.5 text-xs">Doc complète →</span>
+            </div>
+          </article>
+
+          <article data-detail="solo-nas" class="retro-box-sm clickable-card p-6 bg-[#FAF6EE] flex flex-col justify-between space-y-5 border-dashed">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="badge-tag bg-[#EAB308] text-[#1C2331]">STOCKAGE &amp; SAUVEGARDE</span>
+                <span class="font-mono-code text-xs font-bold text-[#F97316]">⧗ EN COURS DE RÉDACTION</span>
+              </div>
+
+              <h2 class="text-2xl font-extrabold">Serveur NAS — Stockage Centralisé</h2>
+
+              <p class="text-sm text-[#1C2331]/75 leading-relaxed">
+                Fiche projet en attente de finalisation. Cette section présentera prochainement la mise en place du serveur NAS, la gestion des volumes/partages réseau (SMB/NFS) et la stratégie de sauvegarde.
+              </p>
+
+              <div class="p-4 bg-white rounded-lg border-2 border-dashed border-[#1C2331]/50 text-center space-y-2">
+                <div class="font-mono-code text-xs font-bold text-[#1C2331]/60">[ EMPLACEMENT RÉSERVÉ — PROJET NAS ]</div>
+                <p class="text-xs text-[#1C2331]/60">Cliquer pour consulter le plan de la fiche technique à venir.</p>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-[#1C2331]/15 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span class="badge-tag bg-white">NAS</span>
+                <span class="badge-tag bg-white">RAID / Stockage</span>
+                <span class="badge-tag bg-white">SMB / NFS</span>
+              </div>
+              <span class="retro-btn bg-[#EAB308] text-[#1C2331] px-3 py-1.5 text-xs">Aperçu fiche →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4 : CHARTE GRAPHIQUE
+    ========================================================== -->
+    <section id="page-charte" class="page-section space-y-6">
+      <div class="retro-box p-6 sm:p-8 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C2331] pb-4 mb-6">
+          <div>
+            <span class="badge-tag bg-[#F97316] text-white mb-2">IDENTITÉ VISUELLE</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Charte Graphique du Portfolio</h1>
+            <p class="text-sm text-[#1C2331]/75 font-mono-code mt-1">Système de design rétro-indé tactile • Lisibilité &amp; Contraste</p>
+          </div>
+          <button type="button" data-page="presentation" class="retro-btn bg-[#FAF6EE] px-4 py-2 text-xs">
+            ← Retour Présentation
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+          <div class="retro-box-sm p-4 bg-[#FAF6EE] space-y-2">
+            <div class="h-16 rounded-lg bg-[#FAF6EE] border-2 border-[#1C2331]"></div>
+            <div class="font-bold text-sm">Crème Papier</div>
+            <div class="font-mono-code text-xs text-[#1C2331]/75">#FAF6EE • Fond principal</div>
+          </div>
+
+          <div class="retro-box-sm p-4 bg-[#FAF6EE] space-y-2">
+            <div class="h-16 rounded-lg bg-[#1C2331] border-2 border-[#1C2331]"></div>
+            <div class="font-bold text-sm">Encre Sombre</div>
+            <div class="font-mono-code text-xs text-[#1C2331]/75">#1C2331 • Texte &amp; Bordures</div>
+          </div>
+
+          <div class="retro-box-sm p-4 bg-[#FAF6EE] space-y-2">
+            <div class="h-16 rounded-lg bg-[#0D9488] border-2 border-[#1C2331]"></div>
+            <div class="font-bold text-sm">Sarcelle SISR</div>
+            <div class="font-mono-code text-xs text-[#1C2331]/75">#0D9488 • Accent primaire</div>
+          </div>
+
+          <div class="retro-box-sm p-4 bg-[#FAF6EE] space-y-2">
+            <div class="h-16 rounded-lg bg-[#F97316] border-2 border-[#1C2331]"></div>
+            <div class="font-bold text-sm">Corail Actif</div>
+            <div class="font-mono-code text-xs text-[#1C2331]/75">#F97316 • Accent secondaire</div>
+          </div>
+
+          <div class="retro-box-sm p-4 bg-[#FAF6EE] space-y-2">
+            <div class="h-16 rounded-lg bg-[#EAB308] border-2 border-[#1C2331]"></div>
+            <div class="font-bold text-sm">Or Technique</div>
+            <div class="font-mono-code text-xs text-[#1C2331]/75">#EAB308 • Badges &amp; Repères</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="retro-box-sm p-5 bg-[#FAF6EE] space-y-2">
+            <h2 class="text-lg font-extrabold">Typographies</h2>
+            <p class="text-sm text-[#1C2331]/85">
+              <strong>Space Grotesk</strong> pour les titres et le corps de texte (lecture fluide et moderne), associée à <strong>JetBrains Mono</strong> pour les étiquettes techniques, adresses IP et commandes.
+            </p>
+          </div>
+          <div class="retro-box-sm p-5 bg-[#FAF6EE] space-y-2">
+            <h2 class="text-lg font-extrabold">Principes d'Interface</h2>
+            <p class="text-sm text-[#1C2331]/85">
+              Conteneurs à bordures franches (<code>3px solid #1C2331</code>) avec ombres portées nettes, navigation page par page sans défilement superflu et fond quadrillé léger.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5 : PROJET GLPI
+    ========================================================== -->
+    <section id="page-glpi" class="page-section space-y-6">
+      <div class="retro-box p-6 sm:p-8 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C2331] pb-4 mb-6">
+          <div>
+            <span class="badge-tag bg-[#0D9488] text-white mb-2">GESTION DE PARC &amp; TICKETING</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Projet GLPI — Inventaire PC &amp; Tickets</h1>
+            <p class="text-sm text-[#1C2331]/75 font-mono-code mt-1">Cliquer sur chaque étape pour afficher le détail technique</p>
+          </div>
+          <button type="button" data-page="presentation" class="retro-btn bg-[#FAF6EE] px-4 py-2 text-xs">
+            ← Retour Présentation
+          </button>
+        </div>
+
+        <div class="retro-box-sm p-5 bg-[#FAF6EE] mb-6 space-y-2">
+          <h2 class="text-lg font-extrabold">Objectif du TP / Projet</h2>
+          <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+            Déployer une solution <strong>GLPI</strong> fonctionnelle accessible depuis un navigateur web afin de centraliser la liste des ordinateurs du parc et de gérer les demandes d'assistance sous forme de <strong>tickets</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article data-detail="glpi-1" class="retro-box-sm clickable-card p-5 bg-[#FAF6EE] flex flex-col justify-between space-y-3">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#0D9488] text-white">ÉTAPE 1</span>
+                <span class="font-mono-code text-xs font-bold underline">Détail →</span>
+              </div>
+              <h3 class="text-lg font-extrabold">Installation &amp; interface web GLPI</h3>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Installation de GLPI sur serveur avec base de données et serveur web, puis finalisation de l'assistant de configuration pour accéder à l'interface d'administration via le navigateur.
+              </p>
+            </div>
+            <div class="pt-2 font-mono-code text-xs text-[#0D9488] font-bold">Lire la fiche étape 1 →</div>
+          </article>
+
+          <article data-detail="glpi-2" class="retro-box-sm clickable-card p-5 bg-[#FAF6EE] flex flex-col justify-between space-y-3">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#F97316] text-white">ÉTAPE 2</span>
+                <span class="font-mono-code text-xs font-bold underline">Détail →</span>
+              </div>
+              <h3 class="text-lg font-extrabold">Affichage des PC dans l'inventaire</h3>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Liaison des postes clients avec le serveur GLPI (via l'agent d'inventaire) pour faire remonter automatiquement les PC dans la rubrique <strong>Parc → Ordinateurs</strong> (nom, OS, matériel).
+              </p>
+            </div>
+            <div class="pt-2 font-mono-code text-xs text-[#F97316] font-bold">Lire la fiche étape 2 →</div>
+          </article>
+
+          <article data-detail="glpi-3" class="retro-box-sm clickable-card p-5 bg-[#FAF6EE] flex flex-col justify-between space-y-3">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#EAB308] text-[#1C2331]">ÉTAPE 3</span>
+                <span class="font-mono-code text-xs font-bold underline">Détail →</span>
+              </div>
+              <h3 class="text-lg font-extrabold">Création &amp; suivi des tickets</h3>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Test complet du cycle de vie d'un ticket sur l'interface web (<strong>Assistance → Tickets</strong>) : création d'un incident lié à un PC du parc, attribution, ajout d'un suivi et clôture.
+              </p>
+            </div>
+            <div class="pt-2 font-mono-code text-xs text-[#1C2331] font-bold">Lire la fiche étape 3 →</div>
+          </article>
+        </div>
+
+        <div class="mt-6 p-4 rounded-xl border-2 border-[#1C2331] bg-[#FAF6EE] flex flex-wrap items-center justify-between gap-4">
+          <div class="text-sm">
+            <strong>Ce que j'ai validé :</strong> accès à l'interface web GLPI, visibilité des postes clients dans le parc et gestion concrète des tickets d'incidents.
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge-tag bg-white">GLPI Web</span>
+            <span class="badge-tag bg-white">Inventaire PC</span>
+            <span class="badge-tag bg-white">Tickets Support</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 6 : PAGE WEB (PROJET WORLDTOUR + CAPTURES + DOCS)
+    ========================================================== -->
+    <section id="page-page-web" class="page-section space-y-6">
+      <div class="retro-box p-6 sm:p-8 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C2331] pb-4 mb-6">
+          <div>
+            <span class="badge-tag bg-[#F97316] text-white mb-2">PROJET WEB CMS • WORDPRESS</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Page Web — Agence WorldTour</h1>
+            <p class="text-sm text-[#1C2331]/75 font-mono-code mt-1">Hébergement srv-cms (192.168.1.219) • Administration SFTP, phpMyAdmin &amp; Extensions</p>
+          </div>
+          <button type="button" data-page="presentation" class="retro-btn bg-[#FAF6EE] px-4 py-2 text-xs">
+            ← Retour Présentation
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-8">
+          <div class="retro-box-sm p-5 bg-[#FAF6EE] space-y-2">
+            <div class="font-mono-code text-xs font-bold text-[#0D9488]">01 • SERVEUR &amp; DÉPLOIEMENT</div>
+            <h2 class="text-lg font-extrabold">Hébergement CMS</h2>
+            <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+              Site vitrine WordPress hébergé sur <code>srv-cms</code> (<code>192.168.1.219</code>, URL <code>http://srv-cms/~gj27/</code>), gestion des fichiers via <strong>SFTP</strong> (port 22, FileZilla/WinSCP) et base de données administrée sous <strong>phpMyAdmin</strong>.
+            </p>
+          </div>
+
+          <div class="retro-box-sm p-5 bg-[#FAF6EE] space-y-2">
+            <div class="font-mono-code text-xs font-bold text-[#F97316]">02 • EXTENSIONS &amp; SHORTCODES</div>
+            <h2 class="text-lg font-extrabold">Fonctionnalités Dynamiques</h2>
+            <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+              Intégration de <strong>Yet Another Stars Rating (YASR)</strong> pour la notation étoilée des antennes (<code>[yasr_overall_rating]</code>) et <strong>Easy Pricing Tables</strong> pour les grilles tarifaires 3×3 des voyages (<code>[easy-pricing-table]</code>).
+            </p>
+          </div>
+
+          <div class="retro-box-sm p-5 bg-[#FAF6EE] space-y-2">
+            <div class="font-mono-code text-xs font-bold text-[#1C2331]">03 • ARBORESCENCE DU SITE</div>
+            <h2 class="text-lg font-extrabold">Antennes &amp; Destinations</h2>
+            <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+              Navigation structurée autour de l'<strong>Accueil</strong>, des <strong>Antennes</strong> locales (Tarbes, Toulouse, Auch) et du catalogue des <strong>Voyages</strong> (Dubaï, Islande, République Dominicaine) avec galeries et formulaires.
+            </p>
+          </div>
+        </div>
+
+        <div class="mb-8 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-extrabold">Captures d'écran — Back-Office WordPress</h2>
+            <span class="font-mono-code text-xs text-[#1C2331]/70">Cliquer sur une capture pour l'agrandir</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div data-fig="fig-2-1" class="retro-box-sm clickable-card p-4 bg-[#FAF6EE] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#0D9488] text-white">FIGURE 2.1</span>
+                <span class="font-mono-code text-xs font-bold underline">Agrandir ↗</span>
+              </div>
+              <div id="fig-2-1" class="rounded-lg border-2 border-[#1C2331] overflow-hidden bg-white">
+                <svg viewBox="0 0 640 360" class="w-full h-auto block">
+                  <rect width="640" height="24" fill="#1D2327"/>
+                  <text x="12" y="16" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">WorldTour   2   0   + Créer</text>
+                  <text x="545" y="16" fill="#FFFFFF" font-family="sans-serif" font-size="10">Bonjour, gj27</text>
+                  <rect x="0" y="24" width="120" height="336" fill="#1D2327"/>
+                  <text x="12" y="45" fill="#A7AAAD" font-family="sans-serif" font-size="10">Tableau de bord</text>
+                  <text x="12" y="65" fill="#A7AAAD" font-family="sans-serif" font-size="10">Articles / Médias</text>
+                  <text x="12" y="85" fill="#A7AAAD" font-family="sans-serif" font-size="10">Pages</text>
+                  <text x="12" y="105" fill="#A7AAAD" font-family="sans-serif" font-size="10">Apparence</text>
+                  <rect x="0" y="114" width="120" height="24" fill="#2271B1"/>
+                  <text x="12" y="130" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">Extensions</text>
+                  <rect x="0" y="138" width="120" height="44" fill="#2C3338"/>
+                  <text x="16" y="154" fill="#A7AAAD" font-family="sans-serif" font-size="9">Extensions installées</text>
+                  <text x="16" y="170" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">Ajouter une extension</text>
+                  <text x="12" y="202" fill="#A7AAAD" font-family="sans-serif" font-size="10">Comptes / Réglages</text>
+                  <text x="12" y="224" fill="#A7AAAD" font-family="sans-serif" font-size="10">Yet Another Stars</text>
+                  <rect x="120" y="24" width="520" height="336" fill="#F0F0F1"/>
+                  <text x="136" y="50" fill="#1D2327" font-family="sans-serif" font-size="15" font-weight="bold">Ajouter des extensions</text>
+                  <rect x="295" y="36" width="125" height="20" rx="3" fill="#FFFFFF" stroke="#2271B1"/>
+                  <text x="303" y="49" fill="#2271B1" font-family="sans-serif" font-size="9">Téléverser une extension</text>
+                  <rect x="136" y="66" width="488" height="84" rx="4" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <rect x="146" y="74" width="120" height="68" rx="3" fill="#E6F4F1"/>
+                  <text x="156" y="102" fill="#0D9488" font-family="sans-serif" font-size="10" font-weight="bold">Alpha Travel</text>
+                  <text x="156" y="116" fill="#1D2327" font-family="sans-serif" font-size="8">Vacations Theme</text>
+                  <text x="280" y="92" fill="#1D2327" font-family="sans-serif" font-size="10">Welcome, and thank you for choosing Alpha Travel Vacations!</text>
+                  <rect x="280" y="106" width="105" height="22" rx="3" fill="#D63638"/>
+                  <text x="298" y="120" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">Theme Info Page</text>
+                  <rect x="395" y="106" width="90" height="22" rx="3" fill="#00A32A"/>
+                  <text x="418" y="120" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">Live Demo</text>
+                  <rect x="136" y="160" width="488" height="30" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <text x="146" y="179" fill="#1D2327" font-family="sans-serif" font-size="9" font-weight="bold">Mises en avant   Populaires   Recommandées</text>
+                  <rect x="470" y="165" width="144" height="20" rx="2" fill="#FFFFFF" stroke="#8C8F94"/>
+                  <text x="476" y="178" fill="#646970" font-family="sans-serif" font-size="8">Rechercher des extensions...</text>
+                  <rect x="136" y="200" width="156" height="142" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <rect x="146" y="210" width="36" height="36" rx="4" fill="#16A085"/>
+                  <text x="190" y="224" fill="#2271B1" font-family="sans-serif" font-size="9" font-weight="bold">Slider Block</text>
+                  <text x="190" y="236" fill="#2271B1" font-family="sans-serif" font-size="9" font-weight="bold">Gutenberg</text>
+                  <rect x="146" y="256" width="84" height="18" rx="2" fill="#F6F7F7" stroke="#2271B1"/>
+                  <text x="153" y="268" fill="#2271B1" font-family="sans-serif" font-size="8">Installer maintenant</text>
+                  <text x="146" y="330" fill="#646970" font-family="sans-serif" font-size="8">★★★★★ (5) • Compatible</text>
+                  <rect x="302" y="200" width="156" height="142" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <rect x="312" y="210" width="36" height="36" rx="4" fill="#3498DB"/>
+                  <text x="356" y="224" fill="#2271B1" font-family="sans-serif" font-size="9" font-weight="bold">Event Genius</text>
+                  <text x="356" y="236" fill="#50575E" font-family="sans-serif" font-size="8">Booking &amp; Tickets</text>
+                  <rect x="312" y="256" width="84" height="18" rx="2" fill="#F6F7F7" stroke="#2271B1"/>
+                  <text x="319" y="268" fill="#2271B1" font-family="sans-serif" font-size="8">Installer maintenant</text>
+                  <text x="312" y="330" fill="#646970" font-family="sans-serif" font-size="8">★★★★★ (7) • Compatible</text>
+                  <rect x="468" y="200" width="156" height="142" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <rect x="478" y="210" width="36" height="36" rx="4" fill="#8E44AD"/>
+                  <text x="522" y="224" fill="#2271B1" font-family="sans-serif" font-size="9" font-weight="bold">FaeCursor</text>
+                  <text x="522" y="236" fill="#50575E" font-family="sans-serif" font-size="8">Interaction Effects</text>
+                  <rect x="478" y="256" width="84" height="18" rx="2" fill="#F6F7F7" stroke="#2271B1"/>
+                  <text x="485" y="268" fill="#2271B1" font-family="sans-serif" font-size="8">Installer maintenant</text>
+                  <text x="478" y="330" fill="#646970" font-family="sans-serif" font-size="8">★★★★★ (1) • Compatible</text>
+                </svg>
+              </div>
+              <p class="text-xs text-[#1C2331]/80">
+                <strong>Écran « Ajouter des extensions » :</strong> navigation vers <code>Extensions → Ajouter</code> depuis le tableau de bord WordPress <code>WorldTour</code>.
+              </p>
+            </div>
+
+            <div data-fig="fig-2-2" class="retro-box-sm clickable-card p-4 bg-[#FAF6EE] space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#F97316] text-white">FIGURE 2.2</span>
+                <span class="font-mono-code text-xs font-bold underline">Agrandir ↗</span>
+              </div>
+              <div id="fig-2-2" class="rounded-lg border-2 border-[#1C2331] overflow-hidden bg-white">
+                <svg viewBox="0 0 640 360" class="w-full h-auto block">
+                  <rect width="640" height="24" fill="#1D2327"/>
+                  <text x="12" y="16" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="bold">WorldTour   2   0   + Créer</text>
+                  <text x="545" y="16" fill="#FFFFFF" font-family="sans-serif" font-size="10">Bonjour, gj27</text>
+                  <rect x="0" y="24" width="120" height="336" fill="#1D2327"/>
+                  <text x="12" y="45" fill="#A7AAAD" font-family="sans-serif" font-size="10">Tableau de bord</text>
+                  <text x="12" y="65" fill="#A7AAAD" font-family="sans-serif" font-size="10">Pages / Apparence</text>
+                  <rect x="2" y="76" width="116" height="62" fill="none" stroke="#E11D48" stroke-width="2.5"/>
+                  <rect x="4" y="78" width="112" height="20" fill="#2271B1"/>
+                  <text x="12" y="92" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="bold">Extensions</text>
+                  <text x="14" y="112" fill="#A7AAAD" font-family="sans-serif" font-size="9">Extensions installées</text>
+                  <text x="14" y="128" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">Ajouter une extension</text>
+                  <text x="12" y="160" fill="#A7AAAD" font-family="sans-serif" font-size="10">Comptes / Réglages</text>
+                  <text x="12" y="182" fill="#FFFFFF" font-family="sans-serif" font-size="9" font-weight="bold">★ Yet Another Stars</text>
+                  <rect x="120" y="24" width="520" height="336" fill="#F0F0F1"/>
+                  <rect x="136" y="42" width="488" height="34" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <text x="146" y="63" fill="#1D2327" font-family="sans-serif" font-size="10" font-weight="bold">Résultats de recherche</text>
+                  <rect x="458" y="46" width="158" height="26" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+                  <text x="466" y="63" fill="#1D2327" font-family="sans-serif" font-size="10" font-weight="bold">yet Another Star</text>
+                  <rect x="136" y="92" width="236" height="244" fill="#FFFFFF" stroke="#E11D48" stroke-width="3"/>
+                  <polygon points="178,108 186,124 204,126 191,138 194,156 178,147 162,156 165,138 152,126 170,124" fill="#EAB308" stroke="#1C2331" stroke-width="2"/>
+                  <text x="214" y="122" fill="#2271B1" font-family="sans-serif" font-size="10" font-weight="bold">YASR – Yet Another</text>
+                  <text x="214" y="135" fill="#2271B1" font-family="sans-serif" font-size="10" font-weight="bold">Star Rating Plugin</text>
+                  <text x="214" y="148" fill="#2271B1" font-family="sans-serif" font-size="10" font-weight="bold">for WordPress</text>
+                  <rect x="308" y="156" width="52" height="22" rx="2" fill="#F6F7F7" stroke="#E11D48" stroke-width="2"/>
+                  <text x="321" y="170" fill="#646970" font-family="sans-serif" font-size="9" font-weight="bold">Actif</text>
+                  <text x="148" y="196" fill="#50575E" font-family="sans-serif" font-size="8.5">Système d'évaluation par étoiles</text>
+                  <text x="148" y="209" fill="#50575E" font-family="sans-serif" font-size="8.5">pour WordPress avec snippets</text>
+                  <text x="148" y="222" fill="#50575E" font-family="sans-serif" font-size="8.5">enrichis schema.org.</text>
+                  <text x="148" y="242" fill="#646970" font-family="sans-serif" font-size="8">Par Dash Labs</text>
+                  <rect x="137" y="302" width="234" height="33" fill="#F6F7F7"/>
+                  <text x="148" y="322" fill="#EAB308" font-family="sans-serif" font-size="10" font-weight="bold">★★★★★</text>
+                  <text x="205" y="322" fill="#646970" font-family="sans-serif" font-size="8">(323) • 10 000+ installations</text>
+                  <rect x="388" y="92" width="236" height="244" fill="#FFFFFF" stroke="#C3C4C7"/>
+                  <rect x="402" y="108" width="44" height="44" rx="8" fill="#6366F1"/>
+                  <text x="456" y="124" fill="#2271B1" font-family="sans-serif" font-size="10" font-weight="bold">Spectra Gutenberg</text>
+                  <text x="456" y="137" fill="#2271B1" font-family="sans-serif" font-size="10" font-weight="bold">Blocks</text>
+                  <rect x="526" y="156" width="84" height="22" rx="2" fill="#F6F7F7" stroke="#2271B1"/>
+                  <text x="533" y="170" fill="#2271B1" font-family="sans-serif" font-size="8">Installer maintenant</text>
+                  <text x="402" y="196" fill="#50575E" font-family="sans-serif" font-size="8.5">Constructeur de sites et blocs</text>
+                  <text x="402" y="209" fill="#50575E" font-family="sans-serif" font-size="8.5">avancés pour Gutenberg.</text>
+                  <rect x="389" y="302" width="234" height="33" fill="#F6F7F7"/>
+                  <text x="402" y="322" fill="#EAB308" font-family="sans-serif" font-size="10" font-weight="bold">★★★★★</text>
+                  <text x="458" y="322" fill="#646970" font-family="sans-serif" font-size="8">(1 843) • 1M+ installations</text>
+                </svg>
+              </div>
+              <p class="text-xs text-[#1C2331]/80">
+                <strong>Installation &amp; activation de YASR :</strong> recherche de <code>yet Another Star</code>, installation et passage au statut <strong>Actif</strong> pour noter les antennes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-xl font-extrabold">Documentations Rédigées (4 Fiches)</h2>
+            <span class="font-mono-code text-xs text-[#1C2331]/70">Cliquer sur une fiche pour lire la procédure complète</span>
+          </div>
+          <div id="worldtour-docs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 7 : CONTACT
+    ========================================================== -->
+    <section id="page-contact" class="page-section space-y-6">
+      <div class="retro-box p-6 sm:p-8 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-[#1C2331] pb-4 mb-6">
+          <div>
+            <span class="badge-tag bg-[#0D9488] text-white mb-2">PRISE DE CONTACT</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold">Contact — Emilian Sirot</h1>
+            <p class="text-sm text-[#1C2331]/75 font-mono-code mt-1">BTS SIO SISR • Échanges professionnels, alternance ou stages</p>
+          </div>
+          <button type="button" data-page="presentation" class="retro-btn bg-[#FAF6EE] px-4 py-2 text-xs">
+            ← Retour Présentation
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="retro-box-sm p-6 bg-[#FAF6EE] flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#0D9488] text-white">LINKEDIN</span>
+                <span class="font-mono-code text-xs font-bold">Profil Réseau</span>
+              </div>
+              <h2 class="text-xl font-extrabold">Retrouver mon profil LinkedIn</h2>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Consultez mon parcours en BTS SIO (SISR), mes expériences en collectivité et échangeons directement par message professionnel.
+              </p>
+              <div class="p-3 rounded-lg bg-white border-2 border-[#1C2331] font-mono-code text-xs break-all">
+                https://www.linkedin.com/in/emilian-sirot-6234b73a0/
+              </div>
+            </div>
+
+            <div>
+              <a href="https://www.linkedin.com/in/emilian-sirot-6234b73a0/" target="_blank" rel="noopener noreferrer" class="retro-btn bg-[#0D9488] text-white px-5 py-2.5 text-sm gap-2 no-underline">
+                Ouvrir LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="retro-box-sm p-6 bg-[#FAF6EE] flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="badge-tag bg-[#F97316] text-white">E-MAIL</span>
+                <span class="font-mono-code text-xs font-bold">Contact Direct</span>
+              </div>
+              <h2 class="text-xl font-extrabold">M'envoyer un e-mail</h2>
+              <p class="text-sm text-[#1C2331]/85 leading-relaxed">
+                Pour toute question concernant mon portfolio, mes projets systèmes/réseau ou une opportunité liée à ma formation.
+              </p>
+              <div class="p-3 rounded-lg bg-white border-2 border-[#1C2331] font-mono-code text-xs sm:text-sm font-bold break-all">
+                sirotemilian65@gmail.com
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="mailto:sirotemilian65@gmail.com" class="retro-btn bg-[#F97316] text-white px-5 py-2.5 text-sm gap-2 no-underline">
+                Envoyer un mail ✉
+              </a>
+              <button type="button" id="copy-email-btn" class="retro-btn bg-white text-[#1C2331] px-4 py-2.5 text-sm">
+                Copier l'adresse
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="retro-box-sm mt-6 p-6 bg-[#FAF6EE]">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="badge-tag bg-[#EAB308] text-[#1C2331]">MESSAGE DIRECT</span>
+              <h2 class="text-xl font-extrabold mt-2">Écrivez-moi directement</h2>
+              <p class="text-sm text-[#1C2331]/75 mt-1">Le bouton ouvrira votre application de messagerie avec le message déjà préparé.</p>
+            </div>
+            <span class="font-mono-code text-xs font-bold text-[#0D9488]">MAILTO://READY</span>
+          </div>
+          <form id="contact-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="block text-sm font-bold">Votre nom
+              <input name="name" required maxlength="100" autocomplete="name" class="mt-1 w-full rounded-lg border-2 border-[#1C2331] bg-white px-3 py-2 font-normal" placeholder="Jean Dupont" />
+            </label>
+            <label class="block text-sm font-bold">Votre adresse e-mail
+              <input name="reply" type="email" required maxlength="150" autocomplete="email" class="mt-1 w-full rounded-lg border-2 border-[#1C2331] bg-white px-3 py-2 font-normal" placeholder="jean@exemple.fr" />
+            </label>
+            <label class="block sm:col-span-2 text-sm font-bold">Sujet
+              <input name="subject" required maxlength="150" class="mt-1 w-full rounded-lg border-2 border-[#1C2331] bg-white px-3 py-2 font-normal" placeholder="À propos de votre portfolio…" />
+            </label>
+            <label class="block sm:col-span-2 text-sm font-bold">Votre message
+              <textarea name="message" required maxlength="5000" rows="5" class="mt-1 w-full rounded-lg border-2 border-[#1C2331] bg-white px-3 py-2 font-normal" placeholder="Bonjour Emilian, …"></textarea>
+            </label>
+            <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+              <button type="submit" class="retro-btn bg-[#F97316] text-white px-5 py-2.5 text-sm">Préparer l’e-mail ✉</button>
+              <p class="text-xs text-[#1C2331]/70">Aucun message n’est envoyé automatiquement : vous pourrez le relire et l’envoyer depuis votre messagerie.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modale de lecture détaillée -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="retro-box bg-white max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b-2 border-[#1C2331] pb-3">
+        <div>
+          <span id="modal-badge" class="badge-tag bg-[#0D9488] text-white mb-1.5">DOCUMENTATION</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold"></h3>
+        </div>
+        <button type="button" id="close-modal-btn" class="retro-btn bg-[#F97316] text-white px-3 py-1.5 text-xs">
+          Fermer ✕
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-4 text-sm text-[#1C2331]/90 leading-relaxed"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. NAVIGATION ROBUSTE ENTRE LES RUBRIQUES */
+      var validPages = ["presentation", "stages", "projet-solo", "charte", "glpi", "page-web", "contact"];
+
+      function showPage(pageId, updateAddress) {
+        // Ne jamais masquer la page courante si la destination n'existe pas.
+        if (validPages.indexOf(pageId) === -1) return false;
+        var target = document.getElementById("page-" + pageId);
+        if (!target) return false;
+
+        document.querySelectorAll(".page-section").forEach(function (section) {
+          var isActive = section === target;
+          section.classList.toggle("active", isActive);
+          section.hidden = !isActive;
+        });
+
+        document.querySelectorAll(".nav-tab").forEach(function (tab) {
+          var isActive = tab.getAttribute("data-page") === pageId;
+          tab.classList.toggle("active", isActive);
+          if (isActive) tab.setAttribute("aria-current", "page");
+          else tab.removeAttribute("aria-current");
+        });
+
+        if (updateAddress && window.history && window.history.pushState) {
+          var nextHash = "#" + pageId;
+          if (window.location.hash !== nextHash) {
+            window.history.pushState({ page: pageId }, "", nextHash);
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        return true;
+      }
+
+      // Gestion directe des boutons : la navigation ne dépend plus d'un clic délégué.
+      document.querySelectorAll("[data-page]").forEach(function (button) {
+        button.addEventListener("click", function (event) {
+          event.preventDefault();
+          showPage(button.getAttribute("data-page"), true);
+        });
+      });
+
+      // Prise en charge du bouton précédent/suivant et des liens directs #rubrique.
+      window.addEventListener("popstate", function () {
+        var pageFromUrl = window.location.hash.replace(/^#/, "") || "presentation";
+        showPage(pageFromUrl, false);
+      });
+      window.addEventListener("hashchange", function () {
+        var pageFromUrl = window.location.hash.replace(/^#/, "") || "presentation";
+        showPage(pageFromUrl, false);
+      });
+      var initialPage = window.location.hash.replace(/^#/, "") || "presentation";
+      if (!showPage(initialPage, false)) showPage("presentation", false);
+
+      /* 2. BASE DES FICHES DÉTAILLÉES */
+      var DETAIL_ITEMS = {
+        "stage-1": {
+          badge: "STAGE 1RE ANNÉE • MAIRIE DE LOURDES",
+          title: "Immersion au sein de la DSI municipale",
+          summary: "Premier stage au sein de la Direction des Systèmes d’Information de la Mairie de Lourdes : découverte de l’exploitation informatique d’une collectivité territoriale et accompagnement des agents.",
+          specs: [
+            { k: "Structure d’accueil", v: "Mairie de Lourdes — Service Informatique (DSI)" },
+            { k: "Périmètre", v: "Hôtel de Ville, écoles municipales et services annexes" },
+            { k: "Environnement", v: "Windows 10/11, Active Directory, Imprimantes réseau" },
+            { k: "Compétences BTS", v: "Répondre aux incidents et aux demandes d’assistance (B1.2)" }
+          ],
+          steps: [
+            "Préparation et déploiement de postes informatiques (masterisation, renommage selon la charte de nommage, jonction au domaine Active Directory et installation des logiciels métiers).",
+            "Prise en charge du support utilisateur de niveau 1 et 2 : diagnostic matériel/logiciel, remplacement de périphériques, configuration des imprimantes et lecteurs réseau.",
+            "Interventions physiques sur le réseau local : repérage des prises murales, brassage dans les baies informatiques et vérification de la connectivité Ethernet.",
+            "Accompagnement de proximité auprès des agents municipaux pour la prise en main des outils numériques."
+          ]
+        },
+        "stage-2": {
+          badge: "STAGE 2E ANNÉE • MAIRIE DE LOURDES",
+          title: "Consolidation infrastructure et suivi de parc",
+          summary: "Second stage à la DSI de la Mairie de Lourdes avec davantage d’autonomie sur la maintenance du parc, le diagnostic réseau et la documentation des procédures.",
+          specs: [
+            { k: "Structure d’accueil", v: "Mairie de Lourdes — Direction des Systèmes d’Information" },
+            { k: "Missions clés", v: "Gestion de parc, diagnostic réseau, maintien opérationnel" },
+            { k: "Outils utilisés", v: "Outils de diagnostic réseau (ping, ipconfig), inventaire parc" },
+            { k: "Compétences BTS", v: "Gérer le patrimoine informatique & Mettre à disposition un service" }
+          ],
+          steps: [
+            "Suivi et mise à jour de l’inventaire du parc informatique : affectation des postes par service municipal, suivi du matériel renouvelé et préparation des postes de remplacement.",
+            "Diagnostic méthodique de pannes réseau sur sites distants : contrôle de la couche physique (câble RJ45, prise murale, port switch), vérification du brassage et renouvellement du bail DHCP.",
+            "Rédaction et mise à jour de notes techniques internes afin de faciliter les interventions futures de l’équipe informatique.",
+            "Communication claire avec les services municipaux lors des interventions sur poste afin de limiter l’interruption d’activité."
+          ]
+        },
+        "solo-adguard": {
+          badge: "PROJET SOLO • DOCUMENTATION ADGUARD DEBIAN HP",
+          title: "Serveur DNS AdGuard Home Headless (HP ProBook x360 & Debian CLI)",
+          summary: "Reconversion d’un ordinateur portable HP ProBook x360 (récupération 3 ans) sous Debian Linux minimal (CLI uniquement) en serveur DNS local dédié 24/7 pour bloquer publicités et traqueurs sur l’ensemble du réseau domestique.",
+          specs: [
+            { k: "Matériel & OS", v: "HP ProBook x360 (récupération 3 ans) • Debian Linux minimal CLI" },
+            { k: "Adresse IP Fixe", v: "192.168.1.150 (Masque 255.255.255.0 • Passerelle 192.168.1.1)" },
+            { k: "Réseau & Admin", v: "/etc/network/interfaces • Suppression conflit dhcpcd • SSH" },
+            { k: "Sécurité Batterie", v: "TLP sans charge_control_end_threshold • Retrait batterie RU03XL" }
+          ],
+          steps: [
+            "1. IP statique & réseau : configuration de l’interface eth0 en statique dans /etc/network/interfaces (address 192.168.1.150, netmask 255.255.255.0, gateway 192.168.1.1, dns-nameservers 127.0.0.1 1.1.1.1), suppression du service dhcpcd en conflit et accès SSH.",
+            "2. Optimisation matérielle & bypass batterie : le diagnostic TLP a montré que le BIOS et la carte mère du HP ProBook x360 ne gèrent pas charge_control_end_threshold (limite 80 % logicielle impossible). Déclipsage du capot inférieur arrière rouge, déconnexion du connecteur principal de la batterie et retrait physique du bloc Li-ion modèle RU03XL pour fonctionner 100 % sur secteur 24/7.",
+            "3. Installation d’AdGuard Home : mise à jour système (sudo apt update && sudo apt upgrade -y) puis installation via le script officiel (curl -s -S -l https://raw.githubusercontent.com/AdguardTeam/AdGuardHome/master/scripts/install.sh | sh -s -- -v).",
+            "4. Configuration web & DHCP : ouverture de l’assistant sur http://192.168.1.150:3000, création du compte admin, écoute DNS sur le port 53 et configuration de 192.168.1.150 comme DNS primaire dans le DHCP de la Box Internet."
+          ]
+        },
+        "solo-nas": {
+          badge: "PROJET SOLO SISR • EN COURS",
+          title: "Serveur NAS — Stockage Centralisé & Sauvegardes",
+          summary: "Fiche projet en cours de rédaction : architecture de stockage centralisé pour les sauvegardes et le partage de fichiers sur le réseau local.",
+          specs: [
+            { k: "Statut", v: "En cours de finalisation (documentation à venir)" },
+            { k: "Protocoles prévus", v: "SMB / CIFS (Windows) et NFS (Linux)" },
+            { k: "Sécurité des données", v: "Gestion des droits par utilisateur et redondance disques" },
+            { k: "Objectif SISR", v: "Centraliser le stockage et automatiser les sauvegardes" }
+          ],
+          steps: [
+            "Installation et configuration initiale du système NAS avec attribution d’une adresse IP statique sur le LAN.",
+            "Création des volumes de stockage et des dossiers partagés avec gestion fine des permissions d’accès.",
+            "Tests de montage réseau depuis des postes clients et mise en place des tâches de sauvegarde planifiées."
+          ]
+        },
+        "glpi-1": {
+          badge: "PROJET GLPI • ÉTAPE 1 / 3",
+          title: "Installation & Accès à l’Interface Web GLPI",
+          summary: "Déploiement de la plateforme GLPI sur serveur web afin de disposer d’une interface centrale d’administration du parc et du support.",
+          specs: [
+            { k: "Application", v: "GLPI (Gestionnaire Libre de Parc Informatique)" },
+            { k: "Prérequis serveur", v: "Serveur Web (Apache/Nginx), PHP & Base de données MariaDB/MySQL" },
+            { k: "Accès client", v: "Interface Web via navigateur (compte administrateur)" },
+            { k: "Résultat obtenu", v: "Tableau de bord GLPI opérationnel et prêt à recevoir l’inventaire" }
+          ],
+          steps: [
+            "Création de la base de données dédiée et de l’utilisateur SQL pour GLPI sur le serveur.",
+            "Déploiement des fichiers GLPI dans le répertoire web et exécution de l’assistant d’installation depuis le navigateur.",
+            "Vérification des prérequis PHP, connexion à la base de données et finalisation de la configuration initiale.",
+            "Connexion à l’interface web GLPI et sécurisation des comptes par défaut."
+          ]
+        },
+        "glpi-2": {
+          badge: "PROJET GLPI • ÉTAPE 2 / 3",
+          title: "Remontée des PC dans l’Inventaire du Parc",
+          summary: "Automatisation de l’inventaire matériel et logiciel afin de visualiser directement les ordinateurs clients dans l’interface web GLPI.",
+          specs: [
+            { k: "Rubrique GLPI", v: "Parc → Ordinateurs" },
+            { k: "Méthode", v: "Installation et configuration de l’agent d’inventaire sur les PC" },
+            { k: "Données remontées", v: "Nom d’hôte, OS, processeur, mémoire RAM, stockage, réseau" },
+            { k: "Résultat obtenu", v: "Visibilité complète des machines du parc depuis le navigateur" }
+          ],
+          steps: [
+            "Installation de l’agent d’inventaire GLPI sur les postes clients du réseau de test.",
+            "Renseignement de l’URL du serveur GLPI dans la configuration de l’agent et lancement d’une remontée d’inventaire.",
+            "Contrôle dans l’interface web GLPI (Parc → Ordinateurs) de l’apparition automatique des PC et de leurs caractéristiques matérielles/logicielles."
+          ]
+        },
+        "glpi-3": {
+          badge: "PROJET GLPI • ÉTAPE 3 / 3",
+          title: "Création, Suivi & Clôture des Tickets d’Incidents",
+          summary: "Mise en pratique du processus de support informatique via le module Assistance de GLPI.",
+          specs: [
+            { k: "Rubrique GLPI", v: "Assistance → Tickets" },
+            { k: "Association matériel", v: "Liaison directe du ticket à un ordinateur inventorié du parc" },
+            { k: "Cycle de vie", v: "Nouveau → En cours (attribué) → Résolu → Clos" },
+            { k: "Résultat obtenu", v: "Traçabilité complète des incidents et des interventions" }
+          ],
+          steps: [
+            "Création d’un ticket d’incident depuis l’interface web en précisant le titre, la description, l’urgence et l’ordinateur concerné.",
+            "Attribution du ticket à un technicien et ajout d’un suivi détaillant les actions de diagnostic réalisées.",
+            "Rédaction de la solution technique et validation de la clôture du ticket."
+          ]
+        }
+      };
+
+      /* 3. DOCUMENTATIONS WORLDTOUR */
+      var WORLDTOUR_DOCS = [
+        {
+          badge: "FICHE 1 / 4 • INFRASTRUCTURE CMS",
+          title: "Accès Serveur, SFTP & Base de Données phpMyAdmin",
+          summary: "Procédure d’administration technique du serveur hébergeant WordPress (192.168.1.219), transfert des fichiers via SFTP et gestion SQL.",
+          specs: [
+            { k: "Serveur Web", v: "srv-cms (IP locale : 192.168.1.219)" },
+            { k: "URL du site", v: "http://srv-cms/~gj27/" },
+            { k: "Transfert fichiers", v: "Protocole SFTP (Port 22) via FileZilla ou WinSCP" },
+            { k: "Base de données", v: "Administration via http://srv-cms/phpmyadmin/" }
+          ],
+          steps: [
+            "Connexion réseau au serveur local 192.168.1.219 et vérification de l’accès web sur http://srv-cms/~gj27/.",
+            "Connexion SFTP sur le port 22 avec FileZilla ou WinSCP pour administrer les thèmes, extensions et fichiers WordPress du répertoire utilisateur.",
+            "Accès à phpMyAdmin (http://srv-cms/phpmyadmin/) pour consulter les tables, exporter des sauvegardes SQL et maintenir la base WordPress.",
+            "Application des bonnes pratiques de sécurité : renouvellement des identifiants par défaut avant toute mise en production."
+          ]
+        },
+        {
+          badge: "FICHE 2 / 4 • EXTENSIONS WORDPRESS",
+          title: "Installation & Configuration de YASR et Easy Pricing Tables",
+          summary: "Déploiement des extensions métiers pour la notation par étoiles des antennes et les tableaux tarifaires 3×3 des séjours.",
+          specs: [
+            { k: "Extension 1", v: "Yet Another Stars Rating (YASR) — Notation 5 étoiles dorées" },
+            { k: "Shortcode Antenne", v: "[yasr_overall_rating]" },
+            { k: "Extension 2", v: "Easy Pricing Tables — Grilles Seul(e) | Couple | Famille" },
+            { k: "Shortcode Voyage", v: "[easy-pricing-table id=\"123\"]" }
+          ],
+          steps: [
+            "Depuis le back-office WordPress (Extensions → Ajouter), rechercher « Yet Another Stars Rating », cliquer sur Installer maintenant puis Activer.",
+            "Configurer les réglages YASR : échelle sur 5 étoiles maximum, note globale définie par l’administrateur et style étoiles dorées, puis insérer [yasr_overall_rating] sur chaque page antenne.",
+            "Installer et activer « Easy Pricing Tables », créer un tableau par voyage avec 3 colonnes (Seul(e), Couple, Famille) et 3 durées (4 jours, 7 jours, 15 jours).",
+            "Copier le shortcode généré [easy-pricing-table id=\"...\"] dans chaque page voyage et contrôler le rendu en front-office."
+          ]
+        },
+        {
+          badge: "FICHE 3 / 4 • GUIDE RÉDACTEUR",
+          title: "Ajout d’un Nouveau Voyage ou d’une Nouvelle Antenne",
+          summary: "Guide opérationnel permettant aux administrateurs non techniques de publier une nouvelle destination ou une agence locale.",
+          specs: [
+            { k: "Accès Back-Office", v: "http://srv-cms/~gj27/wp-admin" },
+            { k: "Structure Voyage", v: "Descriptif + Galerie (4 photos min.) + Tarifs + Départs + Formulaire" },
+            { k: "Structure Antenne", v: "Présentation + Responsables + Employés par rôle + Étoiles" },
+            { k: "Intégration Menu", v: "Apparence → Menus (rubriques Voyages ou Antennes)" }
+          ],
+          steps: [
+            "Se connecter à /wp-admin puis créer une nouvelle page via Pages → Ajouter (ex. « Voyage à Dubaï » ou « Antenne Bordeaux »).",
+            "Pour un voyage : rédiger le descriptif, insérer un bloc Galerie (minimum 4 photos), intégrer le tableau des tarifs, préciser les villes de départ et ajouter un formulaire de contact.",
+            "Pour une antenne : rédiger la présentation générale, lister les responsables et les employés classés par rôle (direction, conseillers, agents) et ajouter la notation étoilée.",
+            "Publier la page puis l’attacher au menu principal via Apparence → Menus dans la section correspondante."
+          ]
+        },
+        {
+          badge: "FICHE 4 / 4 • ERGONOMIE & RECETTE",
+          title: "Navigation au sein du Site Final & Parcours Utilisateur",
+          summary: "Validation de l’arborescence finale du site vitrine WorldTour et tests des parcours visiteurs entre antennes et voyages.",
+          specs: [
+            { k: "Menu Principal", v: "Accueil | Antennes (Tarbes, Toulouse, Auch) | Voyages" },
+            { k: "Antennes Actives", v: "Antenne Tarbes • Antenne Toulouse • Antenne Auch" },
+            { k: "Voyages Publiés", v: "Dubaï • Islande • République Dominicaine" },
+            { k: "Objectif UX", v: "Navigation fluide accessible depuis chaque page" }
+          ],
+          steps: [
+            "Page d’accueil : présentation nationale de l’agence WorldTour et accès direct aux antennes locales ainsi qu’au catalogue des séjours.",
+            "Parcours « Découvrir un voyage » : Accueil → Voyages → sélection d’une destination (ex. Dubaï) → consultation de la galerie, des tarifs et envoi d’une demande via le formulaire.",
+            "Parcours « Consulter une antenne » : Menu principal → Antennes → choix de Tarbes, Toulouse ou Auch → consultation de l’équipe et de la note étoilée."
+          ]
+        }
+      ];
+
+      function renderWorldTourDocs() {
+        var grid = document.getElementById("worldtour-docs-grid");
+        if (!grid) return;
+
+        grid.innerHTML = WORLDTOUR_DOCS.map(function (doc, idx) {
+          return (
+            '<article data-doc-index="' + idx + '" class="retro-box-sm clickable-card p-5 bg-[#FAF6EE] flex flex-col justify-between space-y-4">' +
+              '<div class="space-y-2.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<span class="badge-tag bg-[#0D9488] text-white">' + doc.badge + "</span>" +
+                  '<span class="font-mono-code text-xs font-bold underline">Lire →</span>' +
+                "</div>" +
+                '<h3 class="text-lg font-extrabold leading-snug">' + doc.title + "</h3>" +
+                '<p class="text-sm text-[#1C2331]/80 leading-relaxed">' + doc.summary + "</p>" +
+              "</div>" +
+              '<div class="pt-2 border-t border-[#1C2331]/15 flex flex-wrap gap-1.5">' +
+                doc.specs.slice(0, 2).map(function (s) {
+                  return '<span class="font-mono-code text-[11px] bg-white px-2 py-0.5 rounded border border-[#1C2331]/30">' + s.k + "</span>";
+                }).join("") +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      /* 4. OUVERTURE / FERMETURE DE LA MODALE */
+      function openModalWithData(item) {
+        if (!item) return;
+        var modal = document.getElementById("detail-modal");
+        document.getElementById("modal-badge").textContent = item.badge;
+        document.getElementById("modal-title").textContent = item.title;
+        document.getElementById("modal-body").innerHTML =
+          '<p class="text-[#1C2331]/85">' + item.summary + "</p>" +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+            item.specs.map(function (s) {
+              return (
+                '<div class="p-3 rounded-lg bg-[#FAF6EE] border-2 border-[#1C2331]">' +
+                  '<div class="font-mono-code text-xs font-bold text-[#0D9488]">' + s.k + "</div>" +
+                  '<div class="text-xs sm:text-sm font-semibold mt-0.5">' + s.v + "</div>" +
+                "</div>"
+              );
+            }).join("") +
+          "</div>" +
+          '<div class="space-y-2">' +
+            '<h4 class="font-extrabold text-base">Détail des opérations &amp; réalisations</h4>' +
+            '<ol class="space-y-2">' +
+              item.steps.map(function (step, i) {
+                return (
+                  '<li class="flex items-start gap-2.5">' +
+                    '<span class="font-mono-code text-xs font-bold bg-[#EAB308] border border-[#1C2331] px-2 py-0.5 rounded mt-0.5">' + (i + 1) + "</span>" +
+                    "<span>" + step + "</span>" +
+                  "</li>"
+                );
+              }).join("") +
+            "</ol>" +
+          "</div>";
+
+        modal.classList.add("open");
+      }
+
+      function openImageModal(figId) {
+        var sourceEl = document.getElementById(figId);
+        if (!sourceEl) return;
+
+        var isFirst = figId === "fig-2-1";
+        document.getElementById("modal-badge").textContent = isFirst ? "CAPTURE WORDPRESS • FIGURE 2.1" : "CAPTURE WORDPRESS • FIGURE 2.2";
+        document.getElementById("modal-title").textContent = isFirst
+          ? "Écran « Ajouter des extensions » (Back-Office WorldTour)"
+          : "Recherche & Activation de Yet Another Stars Rating (YASR)";
+        document.getElementById("modal-body").innerHTML =
+          '<div class="rounded-lg border-2 border-[#1C2331] overflow-hidden bg-white">' +
+            sourceEl.innerHTML +
+          "</div>" +
+          '<p class="text-xs sm:text-sm text-[#1C2331]/80">' +
+            (isFirst
+              ? "Interface d’administration WordPress sur http://srv-cms/~gj27/wp-admin permettant de rechercher et téléverser les extensions du projet WorldTour."
+              : "Recherche du plugin « yet Another Star », installation et vérification de son état Actif avant configuration des 5 étoiles dorées.") +
+          "</p>";
+
+        document.getElementById("detail-modal").classList.add("open");
+      }
+
+      function closeModal() {
+        var modal = document.getElementById("detail-modal");
+        if (modal) modal.classList.remove("open");
+      }
+
+      /* 5. DÉLÉGATION GLOBALE DE CLICS (FIABLE À 100 %) */
+      document.addEventListener("click", function (e) {
+        var targetElement = e.target && e.target.nodeType === 1 ? e.target : e.target.parentElement;
+        if (!targetElement || !targetElement.closest) return;
+
+        var detailCard = targetElement.closest("[data-detail]");
+        if (detailCard) {
+          openModalWithData(DETAIL_ITEMS[detailCard.getAttribute("data-detail")]);
+          return;
+        }
+
+        var docCard = targetElement.closest("[data-doc-index]");
+        if (docCard) {
+          var idx = parseInt(docCard.getAttribute("data-doc-index"), 10);
+          openModalWithData(WORLDTOUR_DOCS[idx]);
+          return;
+        }
+
+        var figCard = targetElement.closest("[data-fig]");
+        if (figCard) {
+          openImageModal(figCard.getAttribute("data-fig"));
+          return;
+        }
+
+        if (targetElement.id === "close-modal-btn" || targetElement.id === "detail-modal") {
+          closeModal();
+          return;
+        }
+
+        if (targetElement.id === "copy-email-btn") {
+          var btn = targetElement;
+          var email = "sirotemilian65@gmail.com";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              btn.textContent = "Copié ✓";
+              setTimeout(function () { btn.textContent = "Copier l'adresse"; }, 1800);
+            }).catch(function () {});
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeModal();
+      });
+
+      /* Prépare un e-mail avec les champs du formulaire */
+      var contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!contactForm.reportValidity()) return;
+          var data = new FormData(contactForm);
+          var sender = String(data.get("name") || "").trim();
+          var reply = String(data.get("reply") || "").trim();
+          var subject = String(data.get("subject") || "").trim();
+          var message = String(data.get("message") || "").trim();
+          var body = "Bonjour Emilian,\n\n" + message + "\n\n— " + sender + "\nE-mail : " + reply;
+          window.location.href = "mailto:sirotemilian65@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        });
+      }
+
+      /* 6. SUIVI DES YEUX DE L'AVATAR */
+      document.addEventListener("mousemove", function (e) {
+        var svg = document.getElementById("hero-avatar");
+        var leftPupil = document.getElementById("pupil-left");
+        var rightPupil = document.getElementById("pupil-right");
+        if (!svg || !leftPupil || !rightPupil) return;
+
+        var rect = svg.getBoundingClientRect();
+        var centerX = rect.left + rect.width / 2;
+        var centerY = rect.top + rect.height / 2;
+
+        var dx = Math.max(-1, Math.min(1, (e.clientX - centerX) / 220));
+        var dy = Math.max(-1, Math.min(1, (e.clientY - centerY) / 220));
+
+        leftPupil.setAttribute("cx", (66 + dx * 2.2).toFixed(1));
+        leftPupil.setAttribute("cy", (65 + dy * 1.8).toFixed(1));
+        rightPupil.setAttribute("cx", (94 + dx * 2.2).toFixed(1));
+        rightPupil.setAttribute("cy", (65 + dy * 1.8).toFixed(1));
+      });
+
+      renderWorldTourDocs();
+    })();
+  </script>
+</body>
+</html>
