@@ -417,7 +417,11 @@
                 <span class="badge-tag bg-white">Debian CLI</span>
                 <span class="badge-tag bg-white">AdGuard Home</span>
               </div>
-              <span class="retro-btn bg-[#0D9488] text-white px-3 py-1.5 text-xs">Doc complète →</span>
+              <div class="flex flex-wrap gap-2 items-center">
+                <span class="retro-btn bg-[#0D9488] text-white px-3 py-1.5 text-xs">Détails du projet</span>
+                <a href="Documentation_AdGuard_Debian_HP_detaillee.pdf" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="retro-btn bg-white px-3 py-1.5 text-xs underline">Voir la documentation ↗</a>
+                <a href="Documentation_AdGuard_Debian_HP_detaillee.pdf" download onclick="event.stopPropagation()" class="retro-btn bg-[#F97316] text-white px-3 py-1.5 text-xs">Télécharger le PDF ↓</a>
+              </div>
             </div>
           </article>
 
@@ -1000,6 +1004,7 @@
             { k: "Réseau & Admin", v: "/etc/network/interfaces • Suppression conflit dhcpcd • SSH" },
             { k: "Sécurité Batterie", v: "TLP sans charge_control_end_threshold • Retrait batterie RU03XL" }
           ],
+          documentLinks: { view: "Documentation_AdGuard_Debian_HP_detaillee.pdf", download: "Documentation_AdGuard_Debian_HP_detaillee.pdf" },
           steps: [
             "1. IP statique & réseau : configuration de l’interface eth0 en statique dans /etc/network/interfaces (address 192.168.1.150, netmask 255.255.255.0, gateway 192.168.1.1, dns-nameservers 127.0.0.1 1.1.1.1), suppression du service dhcpcd en conflit et accès SSH.",
             "2. Optimisation matérielle & bypass batterie : le diagnostic TLP a montré que le BIOS et la carte mère du HP ProBook x360 ne gèrent pas charge_control_end_threshold (limite 80 % logicielle impossible). Déclipsage du capot inférieur arrière rouge, déconnexion du connecteur principal de la batterie et retrait physique du bloc Li-ion modèle RU03XL pour fonctionner 100 % sur secteur 24/7.",
@@ -1200,7 +1205,8 @@
                 );
               }).join("") +
             "</ol>" +
-          "</div>";
+          "</div>" +
+          (item.documentLinks ? '<div class="flex flex-wrap gap-3 pt-3 border-t border-[#1C2331]/15"><a class="retro-btn bg-[#0D9488] text-white px-4 py-2 text-sm" href="' + item.documentLinks.view + '" target="_blank" rel="noopener">Voir la documentation PDF ↗</a><a class="retro-btn bg-[#F97316] text-white px-4 py-2 text-sm" href="' + item.documentLinks.download + '" download>Télécharger la documentation ↓</a></div>' : "");
 
         modal.classList.add("open");
       }
@@ -1236,6 +1242,7 @@
       document.addEventListener("click", function (e) {
         var targetElement = e.target && e.target.nodeType === 1 ? e.target : e.target.parentElement;
         if (!targetElement || !targetElement.closest) return;
+        if (targetElement.closest("a")) return;
 
         var detailCard = targetElement.closest("[data-detail]");
         if (detailCard) {
